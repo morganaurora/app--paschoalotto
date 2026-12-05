@@ -1,33 +1,19 @@
 import streamlit as st
 
-st.set_page_config(page_title="App Paschoalotto", page_icon="💰", layout="centered")
+st.set_page_config(page_title="Paschoalotto", page_icon="💰")
+st.title("💰 Paschoalotto")
+st.write("Consulte sua dívida aqui")
 
-st.title("💰 App Paschoalotto")
-st.write("Bem-vindo ao seu app!")
+cpf = st.text_input("Digite seu CPF:")
 
-# Menu lateral
-menu = st.sidebar.selectbox("Menu", ["Início", "Simulador", "Sobre"])
-
-if menu == "Início":
-    st.subheader("Início")
-    st.write("Este é o início do seu aplicativo.")
-    nome = st.text_input("Digite seu nome:")
-    if nome:
-        st.success(f"Olá, {nome}! Seja bem-vindo!")
-
-elif menu == "Simulador":
-    st.subheader("Simulador")
-    valor = st.number_input("Digite um valor (R$):", min_value=0.0, value=1000.0, step=100.0)
-    parcelas = st.slider("Quantas parcelas?", 1, 24, 12)
-    if st.button("Simular"):
-        parcela_valor = valor / parcelas
-        st.info(f"Valor total: R$ {valor:.2f}")
-        st.success(f"{parcelas}x de R$ {parcela_valor:.2f}")
-
-elif menu == "Sobre":
-    st.subheader("Sobre")
-    st.write("App criado por Gabriel para o projeto Paschoalotto.")
-    st.write("Versão 1.0")
-
-st.markdown("---")
-st.caption("Feito com Streamlit")
+if st.button("Consultar"):
+    if cpf == "":
+        st.warning("Digite o CPF primeiro!")
+    else:
+        st.success("Cliente encontrado!")
+        st.write("**Nome:** Maria da Silva")
+        st.write("**Valor da dívida:** R$ 1.250,00")
+        st.write("**Com desconto:** R$ 875,00")
+        st.write("---")
+        st.write("Quer negociar? Chama no WhatsApp:")
+        st.link_button("💬 Chamar no WhatsApp", "https://wa.me/5511000000000")2
