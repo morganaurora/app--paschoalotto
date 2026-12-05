@@ -16,4 +16,4 @@ if st.button("Consultar"):
         st.write("**Com desconto:** R$ 875,00")
         st.write("---")
         st.write("Quer negociar? Chama no WhatsApp:")
-        st.link_button("💬 Chamar no WhatsApp", "https://wa.me/5511000000000")2
+        st.link_button("💬 Chamar no WhatsApp", "https://wa.me/5511000000000")
